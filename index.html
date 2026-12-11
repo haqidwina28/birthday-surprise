@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Baby ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  min-height:100vh;
+  font-family:'DM Sans',sans-serif;
+  color:#714b59;
+  background:linear-gradient(145deg,#fff1f4,#fce0e9,#f9eafa);
+  overflow-x:hidden;
+}
+.container {
+  max-width:760px;
+  margin:auto;
+  padding:65px 22px;
+  text-align:center;
+}
+.small { letter-spacing:4px; font-size:11px; color:#b77b91; }
+h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(42px,9vw,70px);
+  font-weight:500;
+  margin:18px 0;
+  color:#a75d78;
+}
+.subtitle { line-height:1.8; color:#986f7e; }
+.heart { font-size:48px; margin:25px 0; animation:pulse 1.5s infinite; }
+@keyframes pulse { 50% {transform:scale(1.2)} }
+button {
+  border:0;
+  border-radius:30px;
+  padding:15px 28px;
+  background:#c87996;
+  color:white;
+  font-size:14px;
+  cursor:pointer;
+  box-shadow:0 8px 22px #c8799640;
+  transition:.3s;
+}
+button:hover { transform:translateY(-3px); background:#ad607e; }
+.envelope {
+  font-size:95px;
+  margin:20px;
+  cursor:pointer;
+  transition:.4s;
+}
+.envelope:hover { transform:scale(1.1) rotate(-5deg); }
+.letter {
+  display:none;
+  text-align:left;
+  background:#fffaf8;
+  border:1px solid #f2dce3;
+  border-radius:20px;
+  padding:30px;
+  margin:35px auto;
+  max-width:570px;
+  box-shadow:0 15px 40px #9e61751c;
+  line-height:1.9;
+  animation:appear .8s ease;
+}
+@keyframes appear {
+  from {opacity:0;transform:translateY(20px)}
+  to {opacity:1;transform:translateY(0)}
+}
+.letter h2 {
+  font-family:'Playfair Display',serif;
+  text-align:center;
+  color:#b76d88;
+  font-weight:500;
+}
+.signature {
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  text-align:right;
+  font-size:21px;
+  color:#b76d88;
+}
+.footer { margin-top:55px; font-size:12px; color:#b18a99; }
+#surprise { display:none; margin-top:30px; }
+.star { position:fixed; pointer-events:none; animation:fall 3s linear forwards; }
+@keyframes fall {
+  from {transform:translateY(-10vh) rotate(0deg);opacity:1}
+  to {transform:translateY(110vh) rotate(600deg);opacity:0}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <p class="small">A LITTLE SOMETHING FOR SOMEONE SPECIAL</p>
+
+  <h1>Happy Birthday,<br>Baby ♡</h1>
+
+  <p class="subtitle">
+    Today is all about you.<br>
+    I made something special just for you.
+  </p>
+
+  <div class="heart">♡</div>
+
+  <p>There's a little surprise waiting for you...</p>
+
+  <div class="envelope" onclick="openLetter()">💌</div>
+
+  <button onclick="openLetter()">Open Your Letter ♡</button>
+
+  <div class="letter" id="letter">
+    <h2>To My Dearest Baby ♡</h2>
+
+    <p>
+      Happy birthday, my love!
+    </p>
+
+    <p>
+      I wish I could be beside you today,
+      hold your hand, look into your eyes,
+      and celebrate this beautiful day together.
+      But even though distance keeps us apart,
+      please know that you're always close to my heart.
+    </p>
+
+    <p>
+      Thank you for being part of my life.
+      Thank you for your smiles, your love,
+      your patience, and all the little things
+      that make my days better.
+    </p>
+
+    <p>
+      I hope this new chapter brings you endless
+      happiness, good health, beautiful memories,
+      and everything your heart wishes for.
+    </p>
+
+    <p>
+      I may not be there to celebrate beside you
+      right now, but I hope one day I can make
+      up for all the birthdays we couldn't
+      spend together.
+    </p>
+
+    <p>
+      Until that day comes, I'll keep choosing you,
+      loving you, and looking forward to the
+      moment we finally meet.
+    </p>
+
+    <p>Happy birthday once again, Baby.</p>
+
+    <p class="signature">
+      With all my love,<br>
+      Yours ♡
+    </p>
+  </div>
+
+  <div id="surprise">
+    <div style="font-size:75px">🎂</div>
+    <h2 style="font-family:'Playfair Display',serif;color:#ad6681">
+      Make a wish, Baby!
+    </h2>
+    <p>Sending you a thousand hugs and kisses. ♡</p>
+    <button onclick="celebrate()">One More Surprise! 🎉</button>
+  </div>
+
+  <div class="footer">
+    Made with love, just for you ♡
+  </div>
+
+</div>
+
+<script>
+function openLetter() {
+  document.getElementById('letter').style.display='block';
+  document.getElementById('surprise').style.display='block';
+  document.getElementById('letter').scrollIntoView({
+    behavior:'smooth',
+    block:'center'
+  });
+}
+
+function celebrate() {
+  const emojis=['💗','💕','❤️','✨','🌸','💖','🎉'];
+  for(let i=0;i<45;i++){
+    const el=document.createElement('div');
+    el.className='star';
+    el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    el.style.left=Math.random()*100+'vw';
+    el.style.top='-30px';
+    el.style.fontSize=(18+Math.random()*20)+'px';
+    el.style.animationDuration=(2+Math.random()*3)+'s';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),5000);
+  }
+}
+</script>
+</body>
+</html>
